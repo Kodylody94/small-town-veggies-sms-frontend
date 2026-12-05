@@ -225,7 +225,7 @@ test('mobile bot preview retrieves notes, expands sources, and records fallback'
   await page.getByRole('button', { name: 'Test retrieval' }).click();
   await expect(page.getByText('No stand notes matched (fallback).')).toBeVisible();
   await expect(page.getByRole('listitem').filter({ hasText: 'Do you sell raw milk or farm eggs?' })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await page.locator('html').evaluate((root) => root.scrollWidth <= root.clientWidth)).toBe(true);
   await page.getByRole('button', { name: 'Clear test history' }).click();
   await expect(page.getByText('No stand notes matched (fallback).')).toHaveCount(0);
   await expect(page.getByRole('listitem').filter({ hasText: 'Do you sell raw milk or farm eggs?' })).toHaveCount(0);
