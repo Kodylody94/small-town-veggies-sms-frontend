@@ -9,6 +9,7 @@ import OrderRequest from './pages/OrderRequest';
 import Orders from './pages/Orders';
 import Products from './pages/Products';
 import Reminders from './pages/Reminders';
+import BotPreview from './pages/BotPreview';
 
 function SessionLoading() {
   return (
@@ -60,6 +61,7 @@ export default function App() {
         <Route path="customers" element={<Customers />} />
         <Route path="broadcasts" element={<Broadcasts />} />
         <Route path="reminders" element={<Reminders />} />
+        <Route path="bot" element={<BotPreview />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

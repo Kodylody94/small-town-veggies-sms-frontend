@@ -22,6 +22,7 @@ const navigation = [
   { to: '/customers', label: 'Customers', icon: Users },
   { to: '/broadcasts', label: 'Updates', icon: MessageSquareText },
   { to: '/reminders', label: 'Reminders', icon: BellRing },
+  { to: '/bot', label: 'Bot preview', icon: MessageSquareText },
 ];
 
 const FOCUSABLE_SELECTOR = [
