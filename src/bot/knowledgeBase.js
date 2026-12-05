@@ -29,8 +29,7 @@ export const KNOWLEDGE_BASE = [
       "july",
       "opening date",
       "closing date",
-      "off season",
-      "year"
+      "off season"
     ],
     "content": "The seasonal vegetable stand operates June 1 to July 1 each year, subject to updates."
   },
@@ -42,14 +41,16 @@ export const KNOWLEDGE_BASE = [
       "delivery",
       "drop off",
       "directions",
-      "find",
       "park",
       "parking",
       "driveway",
       "curbside",
       "gps",
       "gator farm",
-      "load my car"
+      "load my car",
+      "find you",
+      "find the stand",
+      "where are you located"
     ],
     "content": "Pickup only; no delivery. GPS takes you to 6 Gator Farm Rd. Look for roadside signs; the driveway is on the right at the bottom of the hill, with signs and canopy. Pull into the driveway and text 601-580-3094 on arrival. Curbside loading is available."
   },
@@ -104,8 +105,9 @@ export const KNOWLEDGE_BASE = [
       "unshelled",
       "shell",
       "hull",
-      "local",
-      "growing"
+      "growing",
+      "locally grown",
+      "local produce"
     ],
     "content": "Produce comes from our garden and nearby local farms, grown locally with minimal spray, not certified organic. Purple hull peas are sold unshelled."
   },
@@ -144,7 +146,6 @@ export const KNOWLEDGE_BASE = [
       "okra",
       "pound",
       "per pound",
-      "each",
       "bell pepper",
       "banana pepper"
     ],
@@ -244,12 +245,12 @@ export const KNOWLEDGE_BASE = [
       "5 pm",
       "next day",
       "someone else",
-      "friend",
-      "family",
       "sister",
-      "brother",
       "unclaimed",
-      "resell"
+      "resell",
+      "friend pick up",
+      "family pick up",
+      "brother pick up"
     ],
     "content": "Friends or family may collect orders. If running late, text 601-580-3094; orders can be held until the next day with notice. Unclaimed orders not collected by 5 PM without prior notice will be released for resale. This is not the general closing time."
   },

@@ -16,6 +16,6 @@ describe('ST Veggie Bot retrieval',()=>{
  ['Do you accept food stamps?',['payment']],
  ['Do I keep the bucket or bring my own, and where do I park?',['buckets-containers','pickup-logistics']]
  ])('%s',(query,ids)=>expect(retrieveChunks(query).map(n=>n.id)).toEqual(expect.arrayContaining(ids)));
- it.each(['Do you sell raw milk or farm eggs?','hello',''])('falls back for %s',query=>expect(previewReply(query)).toEqual({role:'assistant',text:FALLBACK,sources:[]}));
+ it.each(['Do you sell raw milk or farm eggs?','hello','','Can you find a mechanic?','What year is it?','Do you know a local dentist?','How much is each?','Do you sell egg cartons?'])('falls back for %s',query=>expect(previewReply(query)).toEqual({role:'assistant',text:FALLBACK,sources:[]}));
  it('preserves matched sources and never provides unverified accounts',()=>{const p=buildRagPayload('What is your Cash App?');expect(p.systemInstruction).toContain('verification');expect(p.systemInstruction).not.toContain('$kodylody');expect(previewReply('What is your Cash App?').sources).toEqual(p.sources);});
 });

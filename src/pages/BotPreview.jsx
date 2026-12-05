@@ -26,7 +26,7 @@ export default function BotPreview() {
   };
   return <>
     <PageHeader eyebrow="Knowledge testing" title="ST Veggie Bot" description="Test retrieval against owner-provided notes before connecting customer messaging." />
-    <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">Read-only retrieval preview. Replies quote matched notes, not an AI model. No live stock, orders, payments or Messenger connection. Do not enter customer personal information.</p>
+    <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">Read-only retrieval preview. Replies quote matched notes, not an AI model. Scores measure keyword relevance, not confidence. No live stock, orders, payments or Messenger connection. Do not enter customer personal information.</p>
     <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
       <section className="panel min-w-0">
         <div className="space-y-3" aria-live="polite">
