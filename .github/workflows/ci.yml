@@ -38,7 +38,8 @@ jobs:
 
   browser:
     needs: verify
-    runs-on: ubuntu-latest
+    # Playwright 1.55.0 supports Ubuntu 24.04; ubuntu-latest moved to 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       CI: true

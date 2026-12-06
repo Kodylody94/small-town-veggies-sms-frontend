@@ -193,3 +193,40 @@ test('contains mobile navigation focus and restores it after closing', async ({ 
   const contentIsInteractive = await page.locator('main').evaluate((element) => !element.parentElement.inert);
   expect(contentIsInteractive).toBe(true);
 });
+
+test('bot preview is protected by administrator authentication', async ({ page }) => {
+  await mockApi(page, {
+    'GET /api/auth/session': { status: 401, body: { message: 'Session required', code: 'ADMINISTRATOR_SESSION_REQUIRED' } },
+  });
+  await page.goto('/bot');
+  await expect(page.getByRole('heading', { name: 'Administrator sign in' })).toBeVisible();
+  await expect(page.getByLabel('Test a customer question')).toHaveCount(0);
+});
+
+test('mobile bot preview retrieves notes, expands sources, and records fallback', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockApi(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('link', { name: 'Bot preview' }).click();
+  await expect(page).toHaveURL(/\/bot$/);
+  await expect(page.getByRole('heading', { name: 'ST Veggie Bot' })).toBeVisible();
+  await expect(page.getByText(/Read-only retrieval preview/)).toBeVisible();
+  const input = page.getByLabel('Test a customer question');
+  await input.fill('Do you deliver or take EBT cards?');
+  await page.getByRole('button', { name: 'Test retrieval' }).click();
+  const message = page.locator('[aria-live="polite"]').filter({ hasText: 'Stand notes preview' });
+  await expect(message).toContainText('no delivery');
+  await expect(message).toContainText('no EBT');
+  await message.getByText(/Matched notes \(/).click();
+  await message.getByText(/Payment Methods \(score/).click();
+  await expect(message.locator('details[open] details[open] p')).toContainText('Cash at pickup');
+  await input.fill('Do you sell raw milk or farm eggs?');
+  await page.getByRole('button', { name: 'Test retrieval' }).click();
+  await expect(page.getByText('No stand notes matched (fallback).')).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Do you sell raw milk or farm eggs?' })).toBeVisible();
+  expect(await page.locator('html').evaluate((root) => root.scrollWidth <= root.clientWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Clear test history' }).click();
+  await expect(page.getByText('No stand notes matched (fallback).')).toHaveCount(0);
+  await expect(page.getByRole('listitem').filter({ hasText: 'Do you sell raw milk or farm eggs?' })).toHaveCount(0);
+});

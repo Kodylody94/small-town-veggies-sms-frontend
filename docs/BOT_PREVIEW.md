@@ -1,0 +1,3 @@
+# ST Veggie Bot preview
+
+Protected dashboard route `/bot` is a deterministic retrieval test, not an AI-generated response or a Messenger integration. The 18 public-facing owner notes are static. No secrets, customer records, outbound messages, reservations or mutations are involved. Match scores are relevance heuristics, not confidence. Test history and unmatched questions are in-memory only. Before production, move canonical notes behind an authenticated editor with audit history, use a server-side model adapter, verify current inventory and seasonal/date rules, implement consent-aware signed Messenger webhook and deduplication, and integrate confirmed orders only after backend safety gates pass. Do not enable messaging or live mutations as part of this preview.
