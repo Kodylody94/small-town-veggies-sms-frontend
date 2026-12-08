@@ -1,3 +1,7 @@
 # ST Veggie Bot preview
 
 Protected dashboard route `/bot` is a deterministic retrieval test, not an AI-generated response or a Messenger integration. The 18 public-facing owner notes are static. No secrets, customer records, outbound messages, reservations or mutations are involved. Match scores are relevance heuristics, not confidence. Test history and unmatched questions are in-memory only. Before production, move canonical notes behind an authenticated editor with audit history, use a server-side model adapter, verify current inventory and seasonal/date rules, implement consent-aware signed Messenger webhook and deduplication, and integrate confirmed orders only after backend safety gates pass. Do not enable messaging or live mutations as part of this preview.
+
+## Intent routing integration 14
+
+The preview now routes bounded questions to the existing 18 note IDs using explicit phrases and intent context. It returns fewer unrelated notes, recognizes paraphrasing and multiple supported intents, and abstains for unsupported personal order/payment status, unspecified bucket prices and selected unrelated questions. Live-time questions add a confirmation reminder when applicable. The 18 canonical note texts are unchanged. Scores are routing priorities, not calibrated confidence. This is not semantic AI or an independent evaluation, and rules can still miss or misclassify unfamiliar questions. Run the existing `npm test` and `npm run build` checks before release. No customer messaging, live inventory, payment, order, or database integration is enabled.
